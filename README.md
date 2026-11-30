@@ -1,188 +1,204 @@
-# UOL CITY — Designed to Evolve
+# Jauhar Computer and Laptops — 3D e-commerce store
 
-> **University Midterm Desktop Application Project**  
-> Built with **C#**, **Windows Forms (.NET 8)**, custom **GDI+ rendering**, and **`System.Text.Json`** local persistence.
+> **JAUHAR** · COMPUTER AND LAPTOPS · *Shop Smart. Work Better.*
+>
+> A production-ready, 3D-animated storefront for a premium IT hardware shop in Pakistan,
+> built with Next.js (App Router), TypeScript, Tailwind CSS, react-three-fiber, Framer Motion,
+> GSAP and Zustand.
 
----
-
-## 1. Project Overview
-
-**UOL CITY — Designed to Evolve** is a clean, beginner-friendly C# Windows Forms desktop application representing a miniature interactive university town built over a real campus aerial photograph (`aerial.jpeg`).
-
-From the main aerial town screen, users can explore **four functional campus locations**, track real-time statistics on the town dashboard, and manage personal records saved locally as readable JSON files.
+![Open Graph preview](public/og.jpg)
 
 ---
 
-## 2. University Midterm Objectives
+## 1. What is in the box
 
-This project is designed specifically to demonstrate core C# and Windows Forms object-oriented programming concepts clearly and reliably:
-
-- **Classes & Objects**: Strongly typed models (`BookItem`, `BankTransaction`, `CafeMenuItem`, `CafeOrderItem`, `BusSchedule`, `LocationHotspot`).
-- **Properties & Calculated Properties**: Auto-properties and computed properties such as `CafeOrderItem.LineTotal`.
-- **Collections & Lists**: `List<T>` collections used across all four modules for dynamic in-memory management.
-- **Loops & Conditional Logic**: `foreach` and `for` loops with `if / else` and `switch` statements for searching, filtering, summing balances, and validating forms.
-- **Events & Navigation**: Mouse hover/click hit-testing (`OnMouseMove`, `OnMouseDown`, `OnMouseUp`), custom GDI+ `OnPaint` rendering, live search (`TextChanged`), and modal form navigation (`ShowDialog` + `Back to Town`).
-- **Local File Persistence**: Safe `System.Text.Json` serialization and deserialization with graceful handling for missing files, empty files, and corrupted JSON recovery.
-
----
-
-## 3. Technologies Used
-
-| Component | Technology |
+| Area | Details |
 | :--- | :--- |
-| **Language** | C# 12 |
-| **Desktop UI Framework** | Windows Forms (`System.Windows.Forms`) |
-| **Target Framework** | `.NET 8.0` (`net8.0-windows`) |
-| **Graphics & Icons** | Custom 2D GDI+ (`System.Drawing` / `GraphicsPath` / `ColorMatrix` 75% opacity) |
-| **Typography** | Bundled `Bebas Neue` condensed display font (`font.png` reference) + `Segoe UI` + `Consolas` |
-| **Local Data Storage** | `System.Text.Json` (Zero external NuGet dependencies) |
+| **Home** | 3-slide hero carousel with a live WebGL hardware scene, category grid, featured products, trust bar, new arrivals rail, services strip, budget picks, CTA |
+| **Catalog** | `/category/[slug]` with brand filters, max-price slider, in-stock toggle, sorting (featured, price, rating, newest) |
+| **Product** | `/product/[slug]` — photo gallery + 360° 3D viewer, spec table, reviews with rating breakdown, related products, Product JSON-LD |
+| **Cart** | Zustand + `localStorage`, slide-out drawer, free-delivery progress bar, WhatsApp order message |
+| **Checkout** | Pakistani address form, COD / bank transfer / JazzCash-Easypaisa, order reference, "Order on WhatsApp", reserved slot for a card gateway |
+| **More pages** | Wishlist, search results, About, Contact (map + WhatsApp form), Login / Sign Up UI (auth intentionally not wired), 404, loading skeletons |
+| **SEO** | Per-page metadata + Open Graph, `sitemap.xml`, `robots.txt`, Store + Product + Breadcrumb JSON-LD, canonical URLs from `NEXT_PUBLIC_SITE_URL` |
+| **A11y** | Keyboard navigation, visible focus rings, skip link, ARIA labels/live regions, `prefers-reduced-motion` respected everywhere |
 
----
+### Brand configuration — one file
 
-## 4. Four Implemented Locations & Reference Mapping
+The shop name, short name and tagline live **only** in [`src/config/site.ts`](src/config/site.ts):
 
-The main town canvas renders `Resources/aerial.jpeg` at **75% opacity** while preserving its exact `1600 × 881` proportions on window resize. Building markers, branding, and the dashboard follow the exact annotations in `Resources/aerial - Copy.jpeg`:
-
-1. **Library** *(Blue Arrow — Lower-Left Academic Building)*
-   - Add books with validated **Book Title** and **Author Name** inputs (prevents empty or duplicate entries).
-   - View all saved books in a clean formatted table.
-   - Live case-insensitive **Search** by title or author, plus one-click search clearing.
-   - Remove selected books with confirmation and automatic JSON saving.
-   - Friendly empty states for both an empty library and zero-match searches.
-
-2. **Bank** *(Yellow Arrow — Upper-Left Campus Building)*
-   - Record **Income** (`+ Add Income`) and **Expense** (`− Add Expense`) transactions.
-   - Calculates **Current Wallet Balance**, **Total Income**, and **Total Expenses** dynamically from actual transaction records (never hardcoded).
-   - Validates monetary inputs (`decimal.TryParse`, positive amounts, non-empty descriptions).
-   - Color-coded transaction history table with support for removing entries and recalculating balances.
-   - Persists all transactions locally to JSON.
-
-3. **Café** *(Black Arrow — Lower-Right Garden Courtyard & Pavilion)*
-   - Displays a curated 8-item campus menu of **Drinks** and **Food** with unit prices in `Rs`.
-   - Supports quantity selection (`−` / `+` buttons or direct numeric entry) with quantity validation.
-   - Calculates line subtotals and the live **Total Bill** automatically.
-   - Generates a clean, aligned monospaced **Order Receipt** (`Order #`, date/time, itemized breakdown, and total bill).
-   - Supports **Generate Receipt**, **Complete Order**, **Remove Selected**, and **Clear Order** actions (session-based).
-
-4. **Bus / Transport Hub** *(Purple Arrow — Central Bus Courtyard)*
-   - Displays active campus shuttle schedules including **Bus Number**, **Route Name**, **Destination**, and **Departure Time**.
-   - Allows adding new schedule entries with time parsing/validation (accepts formats like `08:30 AM` or `14:15` and normalizes to `hh:mm tt`).
-   - Allows removing schedule entries and displays a clear empty state when no routes are registered.
-   - Persists all bus schedules locally to JSON.
-
-### Main Header & Live Town Dashboard
-
-- **Top-Right Branding** *(Red Border Orchard Region)*: Displays **UOL CITY** and **Designed to Evolve** in high-contrast condensed typography with a subtle dark shadow for readability.
-- **Lower-Left Dashboard** *(White Box Region)*: Semi-transparent rounded cards displaying four live values calculated from real data:
-  1. **Locations** (`4`)
-  2. **Library Books** (actual saved book count)
-  3. **Wallet Balance** (actual calculated Bank balance)
-  4. **Bus Routes** (actual saved bus schedule count)
-
----
-
-## 5. Project Structure
-
-```text
-uolcity/
-├── UOLCity.sln                      # Visual Studio 2022 Solution file
-├── README.md                        # Project documentation & teacher demo guide
-├── .gitignore                       # Standard .NET & Visual Studio ignore rules
-└── UOLCity/
-    ├── UOLCity.csproj               # .NET 8 Windows Forms project configuration
-    ├── Program.cs                   # Application entry point ([STAThread] Main)
-    ├── Models.cs                    # Data classes (BookItem, BankTransaction, CafeMenuItem, etc.)
-    ├── TownDataStore.cs             # System.Text.Json storage, validation, search & calculations
-    ├── UiTheme.cs                   # Shared palette, font loader, GDI+ vector icons & UI styling
-    ├── MainForm.cs                  # Aerial town map, 75% opacity renderer, pins & live dashboard
-    ├── LibraryForm.cs               # Library module (Book Collection Management)
-    ├── BankForm.cs                  # Bank module (Personal Wallet & Ledger)
-    ├── CafeForm.cs                  # Café module (Food/Drinks Ordering & Receipt Generator)
-    ├── TransportForm.cs             # Bus / Transport Hub module (Shuttle Schedules)
-    └── Resources/
-        ├── aerial.jpeg              # Main campus aerial photograph background
-        ├── aerial - Copy.jpeg       # Annotated building & layout reference image
-        ├── font.png                 # Condensed display typography reference
-        └── BebasNeue-Regular.ttf    # Bundled condensed display typeface for UOL CITY branding
+```ts
+export const SHOP_NAME = "Jauhar Computer and Laptops";
+export const SHORT_NAME = "JAUHAR";
+export const TAGLINE = "Shop Smart. Work Better.";
 ```
 
+Logo, page titles, metadata, Open Graph, footer, WhatsApp order messages and JSON-LD all
+import those constants — nothing is hard-coded elsewhere. Contact details, delivery fee,
+free-delivery threshold and payment instructions live in the same file.
+
+### Colour grading — one file
+
+All colours are CSS variables in [`src/app/globals.css`](src/app/globals.css) under `:root`
+(sampled from the reference design: page `#010919`, panels `#091A32`, electric blue `#0056F1`,
+cyan `#19C3FF`, purple `#6D3CF0`, green `#14B87A`, orange `#E8772E`, gold `#FFC107`).
+Tailwind maps them to utilities in [`tailwind.config.ts`](tailwind.config.ts) — re-grade the whole
+site by editing the variables.
+
 ---
 
-## 6. Local JSON Storage & Error Handling
+## 2. Tech stack
 
-Persistent data is stored automatically in the user's local application data folder:
+- **Next.js 15** (App Router, RSC, route-level metadata) + **TypeScript**
+- **Tailwind CSS 3.4** with a CSS-variable palette
+- **Three.js** via `@react-three/fiber`, `@react-three/drei`, `@react-three/postprocessing` (bloom, vignette)
+- **Framer Motion** for UI/carousel/grid animation, **GSAP ScrollTrigger** for scroll parallax
+- **Zustand** (persisted) for cart & wishlist
+- Poppins (400–800, incl. italics) self-hosted through `next/font/local`
 
-```text
-%LocalAppData%\UOLCity\
-├── library_books.json
-├── bank_transactions.json
-└── bus_schedules.json
+---
+
+## 3. Getting started
+
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build (must pass before deploying)
+npm start        # serve the production build
 ```
 
-`TownDataStore.cs` safely handles every storage scenario:
+Node 18.18+ (Node 20/22 recommended).
 
-- **First-Time Initialization (Missing Files)**: Automatically creates `%LocalAppData%\UOLCity\` and initializes starter JSON records so the town dashboard and modules can be demonstrated immediately.
-- **Existing Saved Data**: Loads and preserves all user-added records across application restarts without overwriting them.
-- **Empty Files / All Items Removed**: Returns an empty `List<T>()` cleanly and displays the module's empty state without re-seeding starter records.
-- **Invalid or Corrupted JSON**: Catches `JsonException`, saves a timestamped `.corrupt.bak` backup of the damaged file so user text is never lost, and resets cleanly without crashing the application.
-- **Café Orders**: Kept intentionally as temporary in-memory session orders (`List<CafeOrderItem>`), matching project specifications.
+### Environment variables
 
----
+Copy `.env.example` → `.env.local`:
 
-## 7. Installation & Setup Requirements
+| Variable | Required | Purpose |
+| :--- | :--- | :--- |
+| `NEXT_PUBLIC_SITE_URL` | recommended | Canonical origin for metadata, Open Graph, `sitemap.xml` and `robots.txt`. In production set it to your real domain (e.g. `https://jauharcomputers.pk`). Falls back to the Vercel URL, then `http://localhost:3000`. |
 
-- **Operating System**: Windows 10 or Windows 11 (64-bit recommended)
-- **IDE**: **Visual Studio 2022** (Community, Professional, or Enterprise) with the **.NET desktop development** workload installed
-- **SDK**: **.NET 8.0 SDK** (`net8.0-windows`)
+No secrets are needed and none are committed.
 
 ---
 
-## 8. How to Open & Run in Visual Studio 2022
+## 4. Editing products
 
-1. Clone or download this repository:
-   ```bash
-   git clone https://github.com/ahsanjawed0991-sys/uolcity.git
-   cd uolcity
-   ```
-2. Double-click **`UOLCity.sln`** to open the solution in **Visual Studio 2022**.
-3. Ensure **`UOLCity`** is set as the Startup Project and configuration is **`Debug | Any CPU`**.
-4. Press **`F5`** (Start Debugging) or **`Ctrl + F5`** (Start Without Debugging) to build and launch **UOL CITY**.
+Everything lives in [`src/data/products.ts`](src/data/products.ts):
 
-### Running via .NET CLI (Windows Command Prompt / PowerShell)
-
-```powershell
-dotnet restore UOLCity.sln
-dotnet build UOLCity.sln -c Release
-dotnet run --project UOLCity/UOLCity.csproj
+```ts
+{
+  id: "p-hp-pavilion-15",
+  slug: "hp-pavilion-15-laptop",      // used in the URL
+  name: "HP Pavilion 15 Laptop",
+  brand: "HP",
+  category: "laptops",                // laptops | desktop-pcs | display-monitors | accessories
+  price: 199999,
+  oldPrice: 229999,                    // optional strikethrough price
+  rating: 4.8,
+  reviewCount: 120,
+  badge: { label: "Best Seller", tone: "blue" }, // blue | purple | green | orange
+  image: "/images/products/pavilion-15.jpg",
+  shortDescription: "...",
+  description: "...",
+  highlights: ["..."],
+  specs: [{ label: "Processor", value: "Intel Core i7-1355U" }],
+  stock: 14,
+  model: "laptop",                     // 3D model: laptop | tower | monitor | keyboard | mouse | headset
+  createdAt: "2026-10-02",
+  reviews: [...],
+}
 ```
 
+UI components never import the array directly — they call `getAllProducts()`,
+`getProductBySlug()`, `getProductsByCategory()`, `getRelatedProducts()`, `getFeaturedProducts()`.
+To move to Postgres/Prisma/Sanity later, re-implement **only those helpers** (they already return
+plain typed objects, so pages can stay unchanged or become async with `await`).
+
+Product photos go in `public/images/products/`. Use ~1024×1024 or 4:3 JPEGs on a dark background.
+
 ---
 
-## 9. Step-by-Step Teacher Demonstration Guide
+## 5. 3D and performance notes
 
-Use this 3-minute walkthrough during your university midterm presentation:
+- All models are **procedurally generated** from primitives in
+  [`src/components/three/models.tsx`](src/components/three/models.tsx) — laptop, RGB tower with
+  spinning fans, curved monitor with a painted mountain-lake wallpaper, RGB keyboard, mouse and
+  headset. **No GLB downloads, no brand logos, no texture files**, so there is nothing to credit
+  and nothing over 1 MB. Swapping in author-made Draco GLBs later only touches that one file.
+- The hero canvas is **dynamic-imported** (no SSR), pixel ratio capped at 1.6, and switches to
+  `frameloop="never"` when it scrolls out of view or the tab is hidden.
+- Category cards show an optimized generated still; a live model is mounted only on hover, on
+  capable desktops — so at most one extra WebGL context exists at a time.
+- Phones, low-core/low-memory devices, `saveData` connections and `prefers-reduced-motion`
+  users get the static composition (`public/images/hero-fallback.jpg`) instead of WebGL.
 
-1. **Main Aerial Town Screen (`MainForm.cs`)**
-   - Point out `aerial.jpeg` rendered at **75% opacity**, the **UOL CITY — Designed to Evolve** branding in the top-right orchard area, the **four interactive location pins** positioned over their exact campus buildings, and the **four live dashboard cards** in the lower-left corner.
-   - Briefly resize the window to show that the aerial photograph maintains its aspect ratio and all four location pins stay anchored to their buildings.
+---
 
-2. **Library Module (`LibraryForm.cs`)**
-   - Click **Library** on the town map.
-   - Try clicking **Add Book** with an empty title to demonstrate input validation.
-   - Add a new book (e.g., *"C# Player's Guide"* by *"RB Whitaker"*), search for *"Whitaker"* in the search box, then click **← Back to Town** and point out that **Library Books** on the main dashboard increased automatically.
+## 6. Asset credits
 
-3. **Bank Module (`BankForm.cs`)**
-   - Click **Bank** on the town map.
-   - Try entering `"abc"` or `"-100"` in Amount to show monetary validation.
-   - Record an **Income** of `2000` (*"Scholarship Stipend"*) and an **Expense** of `450` (*"Campus Lunch"*). Explain how `CalculateWalletBalance()` loops through `_transactions` to compute the balance dynamically.
-   - Click **← Back to Town** and show the updated **Wallet Balance** on the dashboard.
+| Asset | Source / licence |
+| :--- | :--- |
+| Product photography (12 images) | AI-generated for this project, unbranded, no third-party marks. Yours to use. |
+| Hero fallback composition + Open Graph image | Composed in-repo from the above product imagery. |
+| 3D models | Written from scratch with three.js primitives (this repo). |
+| Poppins font | © The Poppins Project Authors — **SIL Open Font License 1.1** (self-hosted in `public/fonts`). |
+| Icons | [Lucide](https://lucide.dev) — **ISC licence**. |
 
-4. **Café Module (`CafeForm.cs`)**
-   - Click **Café** on the town map.
-   - Select *Hot Cappuccino* (Qty `2`) and *Grilled Club Sandwich* (Qty `1`), clicking **Add Selected Item to Order**.
-   - Point out the calculated **Total Bill** (`Rs 1,090.00`) and click **Complete Order** to display the formatted monospaced **Order Receipt**.
+> Product names shown in the demo catalogue (HP, Lenovo, ASUS, Logitech) are used for
+> descriptive resale listings only; no brand logos are reproduced in any 3D model or image.
 
-5. **Bus / Transport Hub Module (`TransportForm.cs`)**
-   - Click **Transport Hub** near the parked campus buses.
-   - Add Bus `UOL-05`, Route `Route E - Evening Loop`, Destination `City Terminal`, Departure `05:15 PM`.
-   - Click **← Back to Town**, show the updated **Bus Routes** count on the dashboard, then close and reopen the app to prove all Library, Bank, and Bus records persisted via `System.Text.Json`!
+---
+
+## 7. Deploying
+
+### Vercel (production on `main`)
+
+1. Push this repo to GitHub (already done for the `main` branch).
+2. In Vercel: **Add New → Project → import the repo**.
+3. Framework preset **Next.js** — no build overrides needed (`npm run build`).
+4. Add the environment variable `NEXT_PUBLIC_SITE_URL` = `https://<your-project>.vercel.app`
+   (or your custom domain) to **Production** and **Preview**.
+5. Deploy. Every push to `main` becomes the production deployment, PRs get preview URLs.
+
+### Connecting a custom domain later
+
+1. Vercel → your project → **Settings → Domains → Add**.
+2. Enter the domain (e.g. `jauharcomputers.pk`) and add both the apex and `www`.
+3. At your registrar, point DNS to Vercel: `A 76.76.21.21` for the apex, and
+   `CNAME cname.vercel-dns.com` for `www` (Vercel shows the exact values per domain).
+4. Wait for DNS propagation (minutes to a few hours) — Vercel issues the TLS certificate automatically.
+5. Update `NEXT_PUBLIC_SITE_URL` to the custom domain and redeploy so canonical URLs,
+   Open Graph tags and `sitemap.xml` point at it.
+
+---
+
+## 8. Repository layout
+
+```
+src/
+├─ app/                   # routes (home, category, product, search, checkout, …)
+├─ components/
+│  ├─ three/              # procedural models, hero scene, model stage, safe canvas
+│  ├─ shop/               # hero carousel, catalog, product card, product detail, rail
+│  ├─ layout/             # sidebar, top bar, cart drawer, footer, intro, app shell
+│  └─ ui/                 # reveal animations, fly-to-cart layer
+├─ config/site.ts         # brand, contact, payments, delivery (single source of truth)
+├─ data/products.ts       # typed product catalogue + data-access helpers
+├─ lib/utils.ts           # price formatting, WhatsApp order builder, JSON-LD
+└─ store/                 # zustand cart, wishlist, ui
+public/
+├─ fonts/                 # self-hosted Poppins (latin)
+└─ images/                # product photography, hero fallback, og.jpg
+```
+
+The original `UOLCity/` .NET WinForms coursework in this repository is untouched.
+
+---
+
+## 9. Lighthouse / quality notes
+
+- Images are lazy-loaded below the fold, fonts are self-hosted with `font-display: swap`,
+  and the first-load JS is ~103 kB shared (the 3D bundle only downloads with the hero canvas).
+- Add a real card gateway by mounting its component in the dashed slot on `/checkout`
+  (search for "Card payments coming soon") and adding the key in Vercel settings.
+- Login/Sign Up is intentionally a UI shell — wire NextAuth/Clerk when you are ready.
