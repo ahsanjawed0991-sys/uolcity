@@ -95,13 +95,13 @@ export function TopBar() {
               autoComplete="off"
               aria-expanded={focused && results.length > 0}
               aria-controls="search-suggestions"
-              className="w-full rounded-xl border border-line/25 bg-ink-2/70 py-2.5 pl-11 pr-9 text-[13px] text-white placeholder:text-white/40 transition focus:border-cyanx/60 focus:bg-ink-2 focus:outline-none sm:text-sm"
+              className="w-full rounded-xl border border-line/25 bg-ink-2/70 py-2.5 pl-11 pr-[4.5rem] text-[13px] text-white placeholder:text-white/40 transition focus:border-cyanx/60 focus:bg-ink-2 focus:outline-none sm:text-sm"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery("")}
-                className="absolute right-3 top-1/2 -translate-y-1/2 rounded text-white/45 hover:text-white"
+                className="absolute right-3 top-1/2 -translate-y-1/2 rounded text-white/45 hover:text-white xl:right-[3.4rem]"
                 aria-label="Clear search"
               >
                 <X className="h-4 w-4" />
