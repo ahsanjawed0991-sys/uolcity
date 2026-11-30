@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { Clock, Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
+import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { CONTACT, SHOP_NAME, TAGLINE } from "@/config/site";
 import { whatsappLink } from "@/lib/utils";
+import { ContactForm } from "@/components/shop/ContactForm";
 import { Reveal } from "@/components/ui/Reveal";
 
 export const metadata: Metadata = {
@@ -73,31 +74,7 @@ export default function ContactPage() {
             <p className="mt-1 text-[11.5px] text-muted">
               This form opens WhatsApp with your message pre-filled — no account needed.
             </p>
-            <form
-              className="mt-3 grid gap-2.5"
-              action={whatsappLink(`Hi ${SHOP_NAME}!`)}
-              method="get"
-              target="_blank"
-            >
-              <label className="sr-only" htmlFor="contact-name">Your name</label>
-              <input
-                id="contact-name"
-                name="name"
-                placeholder="Your name"
-                className="rounded-lg border border-line/30 bg-ink-2/70 px-3 py-2.5 text-[12.5px] placeholder:text-white/35 focus:border-cyanx/60 focus:outline-none"
-              />
-              <label className="sr-only" htmlFor="contact-message">Message</label>
-              <textarea
-                id="contact-message"
-                name="text"
-                rows={3}
-                placeholder="What do you need? (model, budget, city)"
-                className="resize-none rounded-lg border border-line/30 bg-ink-2/70 px-3 py-2.5 text-[12.5px] placeholder:text-white/35 focus:border-cyanx/60 focus:outline-none"
-              />
-              <button type="submit" className="btn-primary mt-1 w-full">
-                <Send className="h-4 w-4" /> Send on WhatsApp
-              </button>
-            </form>
+            <ContactForm />
           </div>
         </div>
       </div>
