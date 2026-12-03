@@ -1,0 +1,44 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="p-5 mb-4 bg-light rounded-3">
+    <div class="container-fluid py-3">
+        <h1 class="display-5 fw-bold">University Portal</h1>
+        <p class="col-md-8 fs-5">
+            Welcome to the Student Management System. This web application is built with
+            ASP.NET Core MVC, Entity Framework Core and SQL Server.
+        </p>
+        <a class="btn btn-primary btn-lg" asp-controller="Students" asp-action="Index">View Students</a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Students</h5>
+                <p class="card-text">Add, view, search, edit and delete student records.</p>
+                <a class="btn btn-outline-primary" asp-controller="Students" asp-action="Index">Open Students</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Courses</h5>
+                <p class="card-text">Manage the courses offered by each department.</p>
+                <a class="btn btn-outline-primary" asp-controller="Courses" asp-action="Index">Open Courses</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Teachers</h5>
+                <p class="card-text">Keep a list of teachers and their departments.</p>
+                <a class="btn btn-outline-primary" asp-controller="Teachers" asp-action="Index">Open Teachers</a>
+            </div>
+        </div>
+    </div>
+</div>
