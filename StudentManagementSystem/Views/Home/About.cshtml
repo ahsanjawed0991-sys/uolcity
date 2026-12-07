@@ -1,0 +1,96 @@
+@{
+    ViewData["Title"] = "About";
+}
+
+<div class="page-head">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item active">About</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">About the campus portal</h1>
+        <p class="page-subtitle">How this Student Management System is put together</p>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">Application overview</div>
+            <div class="card-body">
+                <p>
+                    The University Portal is a teaching project that demonstrates a complete ASP.NET Core MVC
+                    web application. It is organised around three modules — <strong>students</strong>,
+                    <strong>courses</strong> and <strong>faculty</strong> — and uses Entity Framework Core
+                    to talk to a SQL Server database.
+                </p>
+                <p class="mb-4">
+                    Every page follows the same request flow: a browser sends an HTTP request, routing selects a
+                    controller action, the action queries the database through <code>ApplicationDbContext</code>,
+                    and the view renders the result inside the shared layout.
+                </p>
+
+                <div class="form-section-title">Architecture</div>
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <div class="panel h-100">
+                            <div class="stat-icon mb-2"><i class="bi bi-diagram-2"></i></div>
+                            <div class="panel-title">Model</div>
+                            <p class="small text-muted-soft mb-0">Student, Teacher, Course and Enrollment — with data annotations and Fluent API rules.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="panel h-100">
+                            <div class="stat-icon mb-2"><i class="bi bi-window-stack"></i></div>
+                            <div class="panel-title">View</div>
+                            <p class="small text-muted-soft mb-0">Razor views for index, details, create, edit and delete, all using the shared layout.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="panel h-100">
+                            <div class="stat-icon mb-2"><i class="bi bi-cpu"></i></div>
+                            <div class="panel-title">Controller</div>
+                            <p class="small text-muted-soft mb-0">StudentsController, CoursesController, TeachersController and Dashboard.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section-title mt-4">Validation and security</div>
+                <ul class="small text-muted-soft">
+                    <li>Required, StringLength, Range, RegularExpression and EmailAddress annotations.</li>
+                    <li>Client-side validation through jQuery unobtrusive validation and server-side checks in the controller.</li>
+                    <li>Anti-forgery tokens on every POST action and a cookie-authenticated administrator area.</li>
+                    <li>Bind-whitelisting on create/edit actions to reduce over-posting risk.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card mb-4">
+            <div class="card-header">Technology stack</div>
+            <div class="card-body">
+                <div class="detail-list">
+                    <div class="row-item"><span class="key">Framework</span><span class="val">ASP.NET Core MVC</span></div>
+                    <div class="row-item"><span class="key">Language</span><span class="val">C# (net8.0)</span></div>
+                    <div class="row-item"><span class="key">Data access</span><span class="val">EF Core 8</span></div>
+                    <div class="row-item"><span class="key">Database</span><span class="val">SQL Server / LocalDB</span></div>
+                    <div class="row-item"><span class="key">UI</span><span class="val">Bootstrap 5 + custom CSS</span></div>
+                    <div class="row-item"><span class="key">Auth</span><span class="val">Cookie authentication</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">Campus office</div>
+            <div class="card-body small text-muted-soft">
+                <p class="mb-2"><i class="bi bi-geo-alt me-2"></i>University of Lahore, Sargodha Campus, Punjab, Pakistan</p>
+                <p class="mb-2"><i class="bi bi-telephone me-2"></i>(048) 111-865-865</p>
+                <p class="mb-3"><i class="bi bi-envelope me-2"></i>admissions@@uol.edu.pk</p>
+                <a class="btn btn-outline-brand btn-sm w-100" asp-controller="Teachers" asp-action="Contact">Contact the help desk</a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,96 @@
+@{
+    ViewData["Title"] = "Contact";
+}
+
+<div class="page-head">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item active">Contact</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">Contact &amp; help desk</h1>
+        <p class="page-subtitle">Admissions, records and technical support</p>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-5">
+        <div class="card mb-4">
+            <div class="card-header">Campus contacts</div>
+            <div class="card-body">
+                <div class="detail-list">
+                    <div class="row-item">
+                        <span class="key"><i class="bi bi-geo-alt me-2"></i>Address</span>
+                        <span class="val">University of Lahore<br />Sargodha Campus, Punjab</span>
+                    </div>
+                    <div class="row-item">
+                        <span class="key"><i class="bi bi-telephone me-2"></i>Phone</span>
+                        <span class="val">(048) 111-865-865</span>
+                    </div>
+                    <div class="row-item">
+                        <span class="key"><i class="bi bi-envelope me-2"></i>Admissions</span>
+                        <span class="val">admissions@@uol.edu.pk</span>
+                    </div>
+                    <div class="row-item">
+                        <span class="key"><i class="bi bi-envelope me-2"></i>Records office</span>
+                        <span class="val">records@@uol.edu.pk</span>
+                    </div>
+                    <div class="row-item">
+                        <span class="key"><i class="bi bi-clock me-2"></i>Office hours</span>
+                        <span class="val">Mon – Fri, 8:30 – 17:00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-title mb-2">Frequently asked</div>
+            <div class="small text-muted-soft">
+                <p class="mb-2"><strong class="text-dark">How do I correct my registration number?</strong><br />Email the records office with your CNIC and admission letter.</p>
+                <p class="mb-0"><strong class="text-dark">Where can I see my course list?</strong><br />Open your student profile from the <a asp-controller="Students" asp-action="Index">student list</a>.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        <div class="card">
+            <div class="card-header">Send a message</div>
+            <div class="card-body">
+                <form method="post" asp-action="Contact" onsubmit="return false;">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label" for="c-name">Your name</label>
+                            <input id="c-name" class="form-control" placeholder="Full name" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="c-email">Email</label>
+                            <input id="c-email" type="email" class="form-control" placeholder="you@@example.com" />
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label" for="c-subject">Subject</label>
+                            <select id="c-subject" class="form-select">
+                                <option>Admissions enquiry</option>
+                                <option>Student record correction</option>
+                                <option>Course registration</option>
+                                <option>Technical support</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label" for="c-message">Message</label>
+                            <textarea id="c-message" class="form-control" rows="4" placeholder="How can we help?"></textarea>
+                        </div>
+                    </div>
+                    <div class="alert alert-info mt-3 mb-0 small">
+                        <i class="bi bi-info-circle me-1"></i>
+                        The message form is a classroom demonstration; it is not connected to an email service yet.
+                    </div>
+                    <button type="submit" class="btn btn-brand btn-icon mt-3" disabled>
+                        <i class="bi bi-send"></i> Send message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

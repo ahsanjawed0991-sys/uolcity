@@ -1,0 +1,37 @@
+@{
+    ViewData["Title"] = "Privacy";
+}
+
+<div class="page-head">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item active">Privacy</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">Privacy notice</h1>
+        <p class="page-subtitle">What data this portal stores and who can see it</p>
+    </div>
+</div>
+
+<div class="panel">
+    <div class="form-section-title">Student information</div>
+    <p class="small text-muted-soft">
+        The portal stores the information required for academic administration: full name, registration number,
+        email address, phone number, department, semester, admission date and GPA. Records are held in the
+        <code>UniversityDB</code> SQL Server database and are used only for university administration.
+    </p>
+
+    <div class="form-section-title mt-4">Access</div>
+    <p class="small text-muted-soft">
+        Records are visible to anonymous visitors for demonstration purposes in this teaching project. In a
+        production deployment you would enable authentication, restrict the student list to staff, and log
+        access to personal data.
+    </p>
+
+    <div class="form-section-title mt-4">Cookies</div>
+    <p class="small text-muted-soft mb-0">
+        A single cookie is used to keep the administrator signed in. No advertising or tracking cookies are set.
+    </p>
+</div>

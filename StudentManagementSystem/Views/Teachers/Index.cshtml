@@ -1,0 +1,87 @@
+@model IEnumerable<Teacher>
+@{
+    ViewData["Title"] = "Faculty";
+    var teachers = Model.ToList();
+    var departments = ViewBag.Departments as List<string> ?? new List<string>();
+}
+
+<div class="page-head">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item active">Faculty</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">Faculty directory</h1>
+        <p class="page-subtitle">@teachers.Count teaching staff member@(teachers.Count == 1 ? "" : "s")</p>
+    </div>
+    <a class="btn btn-brand btn-icon" asp-action="Create"><i class="bi bi-person-plus"></i> Add teacher</a>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <form method="get" asp-action="Index" class="row g-2 align-items-end">
+            <div class="col-md-6">
+                <label class="form-label" for="search">Search faculty</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-search"></i></span>
+                    <input id="search" name="search" value="@ViewBag.Search" class="form-control" placeholder="Name or email" />
+                </div>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label" for="department">Department</label>
+                <select id="department" name="department" class="form-select">
+                    <option value="">All departments</option>
+                    @foreach (var dept in departments)
+                    {
+                        <option value="@dept" selected="@(dept == (ViewBag.Department as string))">@dept</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-2 d-flex gap-2">
+                <button type="submit" class="btn btn-brand flex-grow-1">Apply</button>
+                <a class="btn btn-soft" asp-action="Index"><i class="bi bi-arrow-counterclockwise"></i></a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@if (teachers.Count == 0)
+{
+    <div class="panel">
+        <div class="empty-state">
+            <div class="icon"><i class="bi bi-person-x"></i></div>
+            <h2 class="h6 mb-1">No faculty members found</h2>
+            <p class="text-muted-soft small mb-0">Adjust the filters or add a new teacher.</p>
+        </div>
+    </div>
+}
+else
+{
+    <div class="row g-3">
+        @foreach (var teacher in teachers)
+        {
+            <div class="col-md-6 col-xl-4">
+                <div class="panel h-100 d-flex flex-column">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <span class="avatar">@(teacher.FullName.Substring(0, 1))</span>
+                        <div>
+                            <h2 class="h6 mb-0"><a asp-action="Details" asp-route-id="@teacher.Id">@teacher.FullName</a></h2>
+                            <span class="small text-muted-soft">@teacher.Designation</span>
+                        </div>
+                    </div>
+                    <div class="detail-list small mb-3">
+                        <div class="row-item py-1"><span class="key">Department</span><span class="val">@teacher.Department</span></div>
+                        <div class="row-item py-1"><span class="key">Office</span><span class="val">@(teacher.OfficeRoom ?? "—")</span></div>
+                        <div class="row-item py-1"><span class="key">Courses</span><span class="val">@teacher.Courses.Count</span></div>
+                    </div>
+                    <div class="mt-auto d-flex gap-2">
+                        <a class="btn btn-soft btn-sm flex-grow-1" asp-action="Details" asp-route-id="@teacher.Id">Profile</a>
+                        <a class="btn btn-soft btn-sm" asp-action="Edit" asp-route-id="@teacher.Id" title="Edit"><i class="bi bi-pencil"></i></a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

@@ -1,0 +1,191 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<section class="hero mb-5">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+            <span class="hero-badge mb-3"><i class="bi bi-database-check"></i> Live data from SQL Server</span>
+            <h1 class="display-6 mb-3" style="max-width: 18ch;">A modern portal for student records.</h1>
+            <p class="mb-4" style="max-width: 52ch;">
+                Admit students, manage courses, assign faculty and track academic standing — all from one
+                secure, database-driven portal. Every screen in this application is built with
+                ASP.NET Core MVC and Entity Framework Core.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-gold btn-icon" asp-controller="Students" asp-action="Create">
+                    <i class="bi bi-person-plus"></i> Admit a student
+                </a>
+                <a class="btn btn-outline-light btn-icon" asp-controller="Students" asp-action="Index"
+                   style="border-color: rgba(255,255,255,.35); color: #fff;">
+                    <i class="bi bi-people"></i> Browse students
+                </a>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="row g-3">
+                <div class="col-6">
+                    <div class="hero-stat">
+                        <div class="n">@Model.StudentCount</div>
+                        <div class="l">Students</div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="hero-stat">
+                        <div class="n">@Model.CourseCount</div>
+                        <div class="l">Courses</div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="hero-stat">
+                        <div class="n">@Model.TeacherCount</div>
+                        <div class="l">Faculty</div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="hero-stat">
+                        <div class="n">@Model.AverageGpa.ToString("0.00")</div>
+                        <div class="l">Average GPA</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Feature modules -->
+<section class="mb-5">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+        <div>
+            <span class="eyebrow">Modules</span>
+            <h2 class="h4 mb-0">Everything the registrar needs</h2>
+        </div>
+        <a class="btn btn-soft btn-sm btn-icon" asp-controller="Dashboard" asp-action="Index">
+            <i class="bi bi-speedometer2"></i> Open dashboard
+        </a>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-md-6 col-xl-3">
+            <a class="panel h-100 d-block text-decoration-none" asp-controller="Students" asp-action="Index">
+                <div class="stat-icon mb-3"><i class="bi bi-people"></i></div>
+                <div class="panel-title text-dark">Student records</div>
+                <p class="small text-muted-soft mb-3">Search, filter, admit, edit and withdraw students with full validation.</p>
+                <span class="small fw-semibold" style="color: var(--brand-600);">Manage students <i class="bi bi-arrow-right"></i></span>
+            </a>
+        </div>
+        <div class="col-md-6 col-xl-3">
+            <a class="panel h-100 d-block text-decoration-none" asp-controller="Courses" asp-action="Index">
+                <div class="stat-icon mb-3"><i class="bi bi-journal-bookmark"></i></div>
+                <div class="panel-title text-dark">Course catalogue</div>
+                <p class="small text-muted-soft mb-3">Course codes, credit hours, semester mapping and enrolment lists.</p>
+                <span class="small fw-semibold" style="color: var(--brand-600);">View courses <i class="bi bi-arrow-right"></i></span>
+            </a>
+        </div>
+        <div class="col-md-6 col-xl-3">
+            <a class="panel h-100 d-block text-decoration-none" asp-controller="Teachers" asp-action="Index">
+                <div class="stat-icon mb-3"><i class="bi bi-person-badge"></i></div>
+                <div class="panel-title text-dark">Faculty directory</div>
+                <p class="small text-muted-soft mb-3">Designations, departments, office rooms and assigned courses.</p>
+                <span class="small fw-semibold" style="color: var(--brand-600);">View faculty <i class="bi bi-arrow-right"></i></span>
+            </a>
+        </div>
+        <div class="col-md-6 col-xl-3">
+            <a class="panel h-100 d-block text-decoration-none" asp-controller="Teachers" asp-action="Contact">
+                <div class="stat-icon mb-3"><i class="bi bi-headset"></i></div>
+                <div class="panel-title text-dark">Help desk</div>
+                <p class="small text-muted-soft mb-3">Admissions queries, campus timings and support contacts.</p>
+                <span class="small fw-semibold" style="color: var(--brand-600);">Contact us <i class="bi bi-arrow-right"></i></span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<div class="row g-4">
+    <!-- Recently admitted -->
+    <div class="col-lg-7">
+        <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span>Recently admitted</span>
+                <a class="small fw-semibold" asp-controller="Students" asp-action="Index">View all</a>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-modern">
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Registration</th>
+                            <th>Semester</th>
+                            <th class="text-end">GPA</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var student in Model.RecentStudents)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="avatar">@(student.Name.Substring(0, 1))</span>
+                                        <div>
+                                            <a class="fw-semibold d-block" asp-controller="Students" asp-action="Details" asp-route-id="@student.Id">@student.Name</a>
+                                            <span class="small text-muted-soft">@student.Department</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="text-tabular">@student.RegistrationNo</td>
+                                <td><span class="pill pill-neutral">Sem @student.Semester</span></td>
+                                <td class="text-end fw-semibold text-tabular">@student.GPA.ToString("0.00")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Department mix -->
+    <div class="col-lg-5">
+        <div class="card h-100">
+            <div class="card-header">Students by department</div>
+            <div class="card-body">
+                @foreach (var dept in Model.Departments)
+                {
+                    var percent = Model.StudentCount == 0 ? 0 : (int)Math.Round(dept.Students * 100.0 / Model.StudentCount);
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span class="fw-semibold">@dept.Department</span>
+                            <span class="text-muted-soft text-tabular">@dept.Students · GPA @dept.AverageGpa.ToString("0.00")</span>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar" style="width:@percent%; background: linear-gradient(90deg, var(--brand-500), var(--brand-700));"></div>
+                        </div>
+                    </div>
+                }
+                <div class="divider"></div>
+                <p class="small text-muted-soft mb-0">
+                    <i class="bi bi-info-circle me-1"></i>
+                    Figures are queried live from the <code>Students</code> table using LINQ aggregation.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="panel mt-4">
+    <div class="row g-4 align-items-center">
+        <div class="col-lg-8">
+            <span class="eyebrow">Getting started</span>
+            <h2 class="h5 mb-2">Sign in as administrator to manage records</h2>
+            <p class="text-muted-soft mb-0">
+                The public portal lets you browse students, courses and faculty. Create, edit and delete
+                operations and the analytics dashboard require an administrator session.
+            </p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+            <a class="btn btn-brand btn-icon" asp-controller="Account" asp-action="Login">
+                <i class="bi bi-box-arrow-in-right"></i> Administrator sign in
+            </a>
+        </div>
+    </div>
+</section>

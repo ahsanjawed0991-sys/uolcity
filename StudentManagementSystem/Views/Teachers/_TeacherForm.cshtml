@@ -1,0 +1,44 @@
+@model Teacher
+
+<div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+<div class="form-section-title">Personal information</div>
+<div class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="FullName" class="form-label"></label>
+        <input asp-for="FullName" class="form-control" placeholder="e.g. Dr. Ayesha Khan" />
+        <span asp-validation-for="FullName" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Email" class="form-label"></label>
+        <input asp-for="Email" class="form-control" placeholder="name@@uol.edu.pk" />
+        <span asp-validation-for="Email" class="text-danger small"></span>
+    </div>
+</div>
+
+<div class="form-section-title mt-4">Appointment</div>
+<div class="row g-3">
+    <div class="col-md-4">
+        <label asp-for="Designation" class="form-label"></label>
+        <select asp-for="Designation" class="form-select">
+            <option value="Lecturer">Lecturer</option>
+            <option value="Assistant Professor">Assistant Professor</option>
+            <option value="Associate Professor">Associate Professor</option>
+            <option value="Professor">Professor</option>
+            <option value="Lab Engineer">Lab Engineer</option>
+        </select>
+        <span asp-validation-for="Designation" class="text-danger small"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="Department" class="form-label"></label>
+        <select asp-for="Department" asp-items="ViewBag.Departments" class="form-select">
+            <option value="">Select a department</option>
+        </select>
+        <span asp-validation-for="Department" class="text-danger small"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="OfficeRoom" class="form-label"></label>
+        <input asp-for="OfficeRoom" class="form-control" placeholder="CS-204" />
+        <span asp-validation-for="OfficeRoom" class="text-danger small"></span>
+    </div>
+</div>

@@ -1,0 +1,78 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Administrator sign in";
+    Layout = "_Layout";
+}
+
+<div class="auth-wrap">
+    <div class="auth-card">
+        <aside class="auth-aside">
+            <div>
+                <span class="hero-badge mb-4"><i class="bi bi-shield-check"></i> Staff area</span>
+                <h3 class="h3 mb-3" style="max-width: 16ch;">Manage student records with confidence.</h3>
+                <p class="small mb-4">
+                    The administrator dashboard gives a live picture of admissions, course load and
+                    department performance.
+                </p>
+                <ul class="small ps-3">
+                    <li class="mb-2">Full CRUD on students, courses and faculty</li>
+                    <li class="mb-2">Course enrolment management</li>
+                    <li class="mb-2">Live analytical dashboard</li>
+                    <li>Anti-forgery protected forms</li>
+                </ul>
+            </div>
+            <p class="small mb-0">&copy; @DateTime.Now.Year University Portal</p>
+        </aside>
+
+        <div class="auth-form">
+            <h1 class="h4 mb-1">Welcome back</h1>
+            <p class="text-muted-soft small mb-4">Sign in to the administrator area.</p>
+
+            <form asp-action="Login" method="post" novalidate>
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="ReturnUrl" />
+
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger small" role="alert"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label"></label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                        <input asp-for="Email" class="form-control" placeholder="admin@@uol.edu.pk" autocomplete="username" />
+                    </div>
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label"></label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                        <input asp-for="Password" class="form-control" placeholder="••••••••" autocomplete="current-password" />
+                    </div>
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div class="form-check">
+                        <input asp-for="RememberMe" class="form-check-input" />
+                        <label asp-for="RememberMe" class="form-check-label small"></label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-brand w-100 btn-icon justify-content-center">
+                    <i class="bi bi-box-arrow-in-right"></i> Sign in
+                </button>
+            </form>
+
+            <div class="alert alert-info small mt-4 mb-0">
+                <div class="fw-semibold mb-1"><i class="bi bi-key me-1"></i>Demo credentials</div>
+                Email: <code>admin@@uol.edu.pk</code><br />
+                Password: <code>Admin@123</code>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

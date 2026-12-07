@@ -1,0 +1,50 @@
+@model Course
+
+<div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+<div class="form-section-title">Course information</div>
+<div class="row g-3">
+    <div class="col-md-4">
+        <label asp-for="Code" class="form-label"></label>
+        <input asp-for="Code" class="form-control" placeholder="CS-101" autocomplete="off" />
+        <span asp-validation-for="Code" class="text-danger small"></span>
+    </div>
+    <div class="col-md-8">
+        <label asp-for="Title" class="form-label"></label>
+        <input asp-for="Title" class="form-control" placeholder="Introduction to Web Applications" />
+        <span asp-validation-for="Title" class="text-danger small"></span>
+    </div>
+</div>
+
+<div class="form-section-title mt-4">Academic mapping</div>
+<div class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="Department" class="form-label"></label>
+        <select asp-for="Department" asp-items="ViewBag.Departments" class="form-select">
+            <option value="">Select a department</option>
+        </select>
+        <span asp-validation-for="Department" class="text-danger small"></span>
+    </div>
+    <div class="col-md-3">
+        <label asp-for="Semester" class="form-label"></label>
+        <select asp-for="Semester" class="form-select">
+            @for (var i = 1; i <= 8; i++)
+            {
+                <option value="@i">Semester @i</option>
+            }
+        </select>
+        <span asp-validation-for="Semester" class="text-danger small"></span>
+    </div>
+    <div class="col-md-3">
+        <label asp-for="CreditHours" class="form-label"></label>
+        <input asp-for="CreditHours" class="form-control" type="number" min="1" max="6" />
+        <span asp-validation-for="CreditHours" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="TeacherId" class="form-label"></label>
+        <select asp-for="TeacherId" asp-items="ViewBag.Teachers" class="form-select">
+            <option value="">Unassigned</option>
+        </select>
+        <span asp-validation-for="TeacherId" class="text-danger small"></span>
+    </div>
+</div>

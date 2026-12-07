@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] · University Portal</title>
+    <meta name="description" content="University Portal — Student Management System built with ASP.NET Core MVC, Entity Framework Core and SQL Server." />
+    <link rel="icon" type="image/svg+xml" href="~/favicon.svg" />
+    <link rel="stylesheet" href="~/lib/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/lib/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+    <a class="visually-hidden-focusable position-absolute top-0 start-0 m-3 btn btn-brand btn-sm" href="#main-content">Skip to content</a>
+
+    <div class="utility-bar py-2 d-none d-lg-block">
+        <div class="container d-flex justify-content-between align-items-center">
+            <span><i class="bi bi-geo-alt me-1"></i> University of Lahore — Sargodha Campus</span>
+            <span class="d-flex gap-4">
+                <span><i class="bi bi-envelope me-1"></i> admissions@@uol.edu.pk</span>
+                <span><i class="bi bi-telephone me-1"></i> (048) 111-865-865</span>
+            </span>
+        </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg app-navbar py-2">
+        <div class="container">
+            <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+                <span class="brand-mark"><i class="bi bi-mortarboard-fill"></i></span>
+                <span class="brand-text">
+                    <span class="brand-name">University Portal</span>
+                    <span class="brand-sub">Student Management System</span>
+                </span>
+            </a>
+
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                    aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav mx-auto gap-1 my-3 my-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" data-controller="Home" asp-controller="Home" asp-action="Index">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-controller="Students" asp-controller="Students" asp-action="Index">Students</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-controller="Courses" asp-controller="Courses" asp-action="Index">Courses</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-controller="Teachers" asp-controller="Teachers" asp-action="Index">Faculty</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-controller="Teachers" asp-controller="Teachers" asp-action="Contact">Contact</a>
+                    </li>
+                </ul>
+
+                <div class="d-flex align-items-center gap-2">
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <a class="btn btn-brand btn-sm btn-icon" asp-controller="Dashboard" asp-action="Index">
+                            <i class="bi bi-speedometer2"></i> Dashboard
+                        </a>
+                        <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-soft btn-sm" title="Sign out">
+                                <i class="bi bi-box-arrow-right"></i>
+                            </button>
+                        </form>
+                    }
+                    else
+                    {
+                        <a class="btn btn-outline-brand btn-sm btn-icon" asp-controller="Account" asp-action="Login">
+                            <i class="bi bi-person-lock"></i> Admin Login
+                        </a>
+                        <a class="btn btn-gold btn-sm btn-icon d-none d-sm-inline-flex" asp-controller="Students" asp-action="Create">
+                            <i class="bi bi-person-plus"></i> Admit Student
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main id="main-content">
+        <div class="container py-4 py-lg-5">
+            @if (TempData["Success"] is string success)
+            {
+                <div class="alert alert-success d-flex align-items-center gap-2" role="status" data-auto-dismiss>
+                    <i class="bi bi-check-circle-fill"></i>
+                    <span>@success</span>
+                </div>
+            }
+            @if (TempData["Warning"] is string warning)
+            {
+                <div class="alert alert-warning d-flex align-items-center gap-2" role="status" data-auto-dismiss>
+                    <i class="bi bi-exclamation-triangle-fill"></i>
+                    <span>@warning</span>
+                </div>
+            }
+
+            @RenderBody()
+        </div>
+    </main>
+
+    <footer class="app-footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <span class="brand-mark"><i class="bi bi-mortarboard-fill"></i></span>
+                        <span class="brand-text">
+                            <span class="brand-name text-white">University Portal</span>
+                            <span class="brand-sub text-white-50">Student Management System</span>
+                        </span>
+                    </div>
+                    <p class="small mb-0" style="max-width: 34ch;">
+                        A database-driven portal for student admissions, course registration and faculty
+                        records — built with ASP.NET Core MVC, Entity Framework Core and SQL Server.
+                    </p>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h6>Modules</h6>
+                    <a asp-controller="Students" asp-action="Index">Students</a>
+                    <a asp-controller="Courses" asp-action="Index">Courses</a>
+                    <a asp-controller="Teachers" asp-action="Index">Faculty</a>
+                    <a asp-controller="Dashboard" asp-action="Index">Dashboard</a>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <h6>University</h6>
+                    <a asp-controller="Home" asp-action="About">About the campus</a>
+                    <a asp-controller="Teachers" asp-action="Contact">Contact &amp; help desk</a>
+                    <a asp-controller="Home" asp-action="Privacy">Privacy notice</a>
+                    <a asp-controller="Account" asp-action="Login">Administrator sign in</a>
+                </div>
+                <div class="col-lg-3">
+                    <h6>Campus</h6>
+                    <p class="small mb-1">University of Lahore, Sargodha Campus<br />Punjab, Pakistan</p>
+                    <p class="small mb-0">Mon – Fri · 8:30 am – 5:00 pm</p>
+                </div>
+            </div>
+            <div class="footer-bottom d-flex flex-wrap justify-content-between gap-2">
+                <span>&copy; @DateTime.Now.Year University Portal. All rights reserved.</span>
+                <span>Built with ASP.NET Core MVC · EF Core · Smart and clean code</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery.min.js"></script>
+    <script src="~/lib/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery.validate.unobtrusive.min.js"></script>
+    <script src="~/lib/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

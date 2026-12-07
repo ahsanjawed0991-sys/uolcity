@@ -1,0 +1,49 @@
+@model Teacher
+@{
+    ViewData["Title"] = "Remove teacher";
+}
+
+<div class="page-head">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item"><a asp-action="Index">Faculty</a></li>
+                <li class="breadcrumb-item active">Remove</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">Remove faculty member</h1>
+        <p class="page-subtitle">This action cannot be undone</p>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">Confirm removal</div>
+            <div class="card-body">
+                <div class="warn-box mb-4">
+                    <i class="bi bi-exclamation-octagon me-1"></i>
+                    Removing <strong>@Model.FullName</strong> unassigns their @Model.Courses.Count course(s) but keeps the courses.
+                </div>
+
+                <div class="detail-list mb-4">
+                    <div class="row-item"><span class="key">Name</span><span class="val">@Model.FullName</span></div>
+                    <div class="row-item"><span class="key">Designation</span><span class="val">@Model.Designation</span></div>
+                    <div class="row-item"><span class="key">Department</span><span class="val">@Model.Department</span></div>
+                    <div class="row-item"><span class="key">Email</span><span class="val">@Model.Email</span></div>
+                    <div class="row-item"><span class="key">Courses</span><span class="val">@Model.Courses.Count</span></div>
+                </div>
+
+                <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="Id" />
+                    <div class="d-flex flex-wrap gap-2">
+                        <button type="submit" class="btn btn-danger btn-icon"><i class="bi bi-trash3"></i> Yes, remove teacher</button>
+                        <a class="btn btn-soft" asp-action="Index">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
