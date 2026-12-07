@@ -1,0 +1,168 @@
+@model StudentListViewModel
+@{
+    ViewData["Title"] = "Students";
+}
+
+<div class="page-head">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item active">Students</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">Student records</h1>
+        <p class="page-subtitle">@Model.TotalItems student@(Model.TotalItems == 1 ? "" : "s") on record</p>
+    </div>
+    <a class="btn btn-brand btn-icon" asp-action="Create">
+        <i class="bi bi-person-plus"></i> Admit student
+    </a>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <form method="get" asp-action="Index" class="row g-2 align-items-end">
+            <div class="col-lg-4">
+                <label class="form-label" for="search">Search</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-search"></i></span>
+                    <input id="search" name="search" value="@Model.Search" class="form-control"
+                           placeholder="Name, registration no or email" />
+                </div>
+            </div>
+            <div class="col-6 col-lg-2">
+                <label class="form-label" for="department">Department</label>
+                <select id="department" name="department" class="form-select">
+                    <option value="">All departments</option>
+                    @foreach (var dept in Model.Departments)
+                    {
+                        <option value="@dept" selected="@(dept == Model.Department)">@dept</option>
+                    }
+                </select>
+            </div>
+            <div class="col-6 col-lg-2">
+                <label class="form-label" for="semester">Semester</label>
+                <select id="semester" name="semester" class="form-select">
+                    <option value="">All semesters</option>
+                    @for (var i = 1; i <= 8; i++)
+                    {
+                        <option value="@i" selected="@(Model.Semester == i)">Semester @i</option>
+                    }
+                </select>
+            </div>
+            <div class="col-6 col-lg-2">
+                <label class="form-label" for="sort">Sort by</label>
+                <select id="sort" name="sort" class="form-select">
+                    <option value="name" selected="@(Model.Sort == "name")">Name (A–Z)</option>
+                    <option value="reg" selected="@(Model.Sort == "reg")">Registration no</option>
+                    <option value="gpa" selected="@(Model.Sort == "gpa")">Highest GPA</option>
+                    <option value="semester" selected="@(Model.Sort == "semester")">Semester</option>
+                    <option value="newest" selected="@(Model.Sort == "newest")">Newest admission</option>
+                </select>
+            </div>
+            <div class="col-6 col-lg-2 d-flex gap-2">
+                <button type="submit" class="btn btn-brand flex-grow-1">Apply</button>
+                <a class="btn btn-soft" asp-action="Index" title="Reset filters"><i class="bi bi-arrow-counterclockwise"></i></a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    @if (Model.Students.Count == 0)
+    {
+        <div class="empty-state">
+            <div class="icon"><i class="bi bi-search"></i></div>
+            <h2 class="h6 mb-1">No students match these filters</h2>
+            <p class="text-muted-soft small mb-3">Try a different search term, or clear the filters to see all records.</p>
+            <a class="btn btn-outline-brand btn-sm" asp-action="Index">Clear filters</a>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-modern align-middle">
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Registration</th>
+                        <th>Department</th>
+                        <th class="text-center">Semester</th>
+                        <th class="text-center">GPA</th>
+                        <th class="text-center">Status</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var student in Model.Students)
+                    {
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="avatar">@(student.Name.Substring(0, 1))</span>
+                                    <div>
+                                        <a class="fw-semibold d-block" asp-action="Details" asp-route-id="@student.Id">@student.Name</a>
+                                        <span class="small text-muted-soft">@student.Email</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="text-tabular">@student.RegistrationNo</td>
+                            <td class="small">@student.Department</td>
+                            <td class="text-center"><span class="pill pill-neutral">@student.Semester</span></td>
+                            <td class="text-center">
+                                <span class="pill @(student.GPA >= 3.5m ? "pill-success" : student.GPA >= 2.5m ? "pill-brand" : "pill-warning")">
+                                    @student.GPA.ToString("0.00")
+                                </span>
+                            </td>
+                            <td class="text-center">
+                                @if (student.IsActive)
+                                {
+                                    <span class="pill pill-success">Active</span>
+                                }
+                                else
+                                {
+                                    <span class="pill pill-danger">Inactive</span>
+                                }
+                            </td>
+                            <td class="text-end">
+                                <div class="btn-group btn-group-sm" role="group">
+                                    <a class="btn btn-soft" asp-action="Details" asp-route-id="@student.Id" title="Details"><i class="bi bi-eye"></i></a>
+                                    <a class="btn btn-soft" asp-action="Edit" asp-route-id="@student.Id" title="Edit"><i class="bi bi-pencil"></i></a>
+                                    <a class="btn btn-soft text-danger" asp-action="Delete" asp-route-id="@student.Id" title="Delete"><i class="bi bi-trash"></i></a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-2 border-top">
+            <span class="small text-muted-soft">
+                Showing @(((Model.Page - 1) * Model.PageSize) + 1)–@(Math.Min(Model.Page * Model.PageSize, Model.TotalItems)) of @Model.TotalItems
+            </span>
+            <nav aria-label="Student list pages">
+                <ul class="pagination pagination-sm mb-0">
+                    <li class="page-item @(Model.HasPrevious ? "" : "disabled")">
+                        <a class="page-link" asp-action="Index" asp-route-page="@(Model.Page - 1)"
+                           asp-route-search="@Model.Search" asp-route-department="@Model.Department"
+                           asp-route-semester="@Model.Semester" asp-route-sort="@Model.Sort">Previous</a>
+                    </li>
+                    @for (var p = 1; p <= Model.TotalPages; p++)
+                    {
+                        <li class="page-item @(p == Model.Page ? "active" : "")">
+                            <a class="page-link" asp-action="Index" asp-route-page="@p"
+                               asp-route-search="@Model.Search" asp-route-department="@Model.Department"
+                               asp-route-semester="@Model.Semester" asp-route-sort="@Model.Sort">@p</a>
+                        </li>
+                    }
+                    <li class="page-item @(Model.HasNext ? "" : "disabled")">
+                        <a class="page-link" asp-action="Index" asp-route-page="@(Model.Page + 1)"
+                           asp-route-search="@Model.Search" asp-route-department="@Model.Department"
+                           asp-route-semester="@Model.Semester" asp-route-sort="@Model.Sort">Next</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    }
+</div>

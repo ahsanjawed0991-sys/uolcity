@@ -1,0 +1,90 @@
+@model IEnumerable<Course>
+@{
+    ViewData["Title"] = "Courses";
+    var courses = Model.ToList();
+    var departments = ViewBag.Departments as List<string> ?? new List<string>();
+}
+
+<div class="page-head">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item active">Courses</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">Course catalogue</h1>
+        <p class="page-subtitle">@courses.Count course@(courses.Count == 1 ? "" : "s") offered this session</p>
+    </div>
+    <a class="btn btn-brand btn-icon" asp-action="Create"><i class="bi bi-plus-lg"></i> New course</a>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <form method="get" asp-action="Index" class="row g-2 align-items-end">
+            <div class="col-md-6">
+                <label class="form-label" for="search">Search courses</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-search"></i></span>
+                    <input id="search" name="search" value="@ViewBag.Search" class="form-control" placeholder="Course code or title" />
+                </div>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label" for="department">Department</label>
+                <select id="department" name="department" class="form-select">
+                    <option value="">All departments</option>
+                    @foreach (var dept in departments)
+                    {
+                        <option value="@dept" selected="@(dept == (ViewBag.Department as string))">@dept</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-2 d-flex gap-2">
+                <button type="submit" class="btn btn-brand flex-grow-1">Apply</button>
+                <a class="btn btn-soft" asp-action="Index"><i class="bi bi-arrow-counterclockwise"></i></a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@if (courses.Count == 0)
+{
+    <div class="panel">
+        <div class="empty-state">
+            <div class="icon"><i class="bi bi-journal-x"></i></div>
+            <h2 class="h6 mb-1">No courses found</h2>
+            <p class="text-muted-soft small mb-0">Adjust the filters or create a new course.</p>
+        </div>
+    </div>
+}
+else
+{
+    <div class="row g-3">
+        @foreach (var course in courses)
+        {
+            <div class="col-md-6 col-xl-4">
+                <div class="panel h-100 d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <span class="pill pill-brand">@course.Code</span>
+                        <span class="pill pill-neutral">Sem @course.Semester</span>
+                    </div>
+                    <h2 class="h6 mb-1">
+                        <a asp-action="Details" asp-route-id="@course.Id">@course.Title</a>
+                    </h2>
+                    <p class="small text-muted-soft mb-3">@course.Department</p>
+
+                    <div class="detail-list small mb-3">
+                        <div class="row-item py-1"><span class="key">Teacher</span><span class="val">@(course.Teacher?.FullName ?? "Unassigned")</span></div>
+                        <div class="row-item py-1"><span class="key">Credit hours</span><span class="val">@course.CreditHours</span></div>
+                        <div class="row-item py-1"><span class="key">Enrolled</span><span class="val">@course.Enrollments.Count student@(course.Enrollments.Count == 1 ? "" : "s")</span></div>
+                    </div>
+
+                    <div class="mt-auto d-flex gap-2">
+                        <a class="btn btn-soft btn-sm flex-grow-1" asp-action="Details" asp-route-id="@course.Id">Details</a>
+                        <a class="btn btn-soft btn-sm" asp-action="Edit" asp-route-id="@course.Id" title="Edit"><i class="bi bi-pencil"></i></a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

@@ -1,0 +1,65 @@
+@model Student
+@{
+    ViewData["Title"] = "Edit student";
+}
+
+<div class="page-head">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item"><a asp-action="Index">Students</a></li>
+                <li class="breadcrumb-item active">Edit</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">Edit @Model.Name</h1>
+        <p class="page-subtitle">Registration @Model.RegistrationNo · @Model.Department</p>
+    </div>
+    <a class="btn btn-soft btn-icon" asp-action="Details" asp-route-id="@Model.Id">
+        <i class="bi bi-eye"></i> View record
+    </a>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">Update record</div>
+            <div class="card-body">
+                <form asp-action="Edit" asp-route-id="@Model.Id" method="post" novalidate>
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="Id" />
+                    <partial name="_FormFields" model="Model" />
+
+                    <div class="divider"></div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button type="submit" class="btn btn-brand btn-icon">
+                            <i class="bi bi-check2-circle"></i> Save changes
+                        </button>
+                        <a class="btn btn-soft" asp-action="Index">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card mb-4">
+            <div class="card-header">Current standing</div>
+            <div class="card-body">
+                <div class="detail-list">
+                    <div class="row-item"><span class="key">GPA</span><span class="val">@Model.GPA.ToString("0.00") (@Model.Grade)</span></div>
+                    <div class="row-item"><span class="key">Semester</span><span class="val">@Model.Semester</span></div>
+                    <div class="row-item"><span class="key">Admitted</span><span class="val">@Model.AdmissionDate.ToString("dd MMM yyyy")</span></div>
+                    <div class="row-item"><span class="key">Status</span><span class="val">@(Model.IsActive ? "Active" : "Inactive")</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="warn-box">
+            <i class="bi bi-exclamation-triangle me-1"></i>
+            Changing the registration number affects reports and transcripts for this student.
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

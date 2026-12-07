@@ -1,0 +1,61 @@
+@model Student
+@{
+    ViewData["Title"] = "Delete student";
+}
+
+<div class="page-head">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item"><a asp-action="Index">Students</a></li>
+                <li class="breadcrumb-item active">Delete</li>
+            </ol>
+        </nav>
+        <h1 class="page-title">Delete student</h1>
+        <p class="page-subtitle">This action cannot be undone</p>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">Confirm deletion</div>
+            <div class="card-body">
+                <div class="warn-box mb-4">
+                    <i class="bi bi-exclamation-octagon me-1"></i>
+                    Deleting <strong>@Model.Name</strong> also removes their course enrolments.
+                </div>
+
+                <div class="detail-list mb-4">
+                    <div class="row-item"><span class="key">Full name</span><span class="val">@Model.Name</span></div>
+                    <div class="row-item"><span class="key">Registration</span><span class="val">@Model.RegistrationNo</span></div>
+                    <div class="row-item"><span class="key">Email</span><span class="val">@Model.Email</span></div>
+                    <div class="row-item"><span class="key">Department</span><span class="val">@Model.Department</span></div>
+                    <div class="row-item"><span class="key">Semester</span><span class="val">@Model.Semester</span></div>
+                    <div class="row-item"><span class="key">Enrolled courses</span><span class="val">@Model.Enrollments.Count</span></div>
+                </div>
+
+                <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="Id" />
+                    <div class="d-flex flex-wrap gap-2">
+                        <button type="submit" class="btn btn-danger btn-icon">
+                            <i class="bi bi-trash3"></i> Yes, delete student
+                        </button>
+                        <a class="btn btn-soft" asp-action="Index">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">Consider instead</div>
+            <div class="card-body small text-muted-soft">
+                <p>If the student has graduated or withdrawn, mark the record as inactive so historical data stays intact.</p>
+                <a class="btn btn-outline-brand btn-sm" asp-action="Edit" asp-route-id="@Model.Id">Edit record</a>
+            </div>
+        </div>
+    </div>
+</div>

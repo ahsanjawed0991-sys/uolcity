@@ -1,204 +1,188 @@
-# Jauhar Computer and Laptops — 3D e-commerce store
+# University Portal — Student Management System
 
-> **JAUHAR** · COMPUTER AND LAPTOPS · *Shop Smart. Work Better.*
->
-> A production-ready, 3D-animated storefront for a premium IT hardware shop in Pakistan,
-> built with Next.js (App Router), TypeScript, Tailwind CSS, react-three-fiber, Framer Motion,
-> GSAP and Zustand.
+A complete, database-driven web application for a university registrar's office, built with
+**ASP.NET Core MVC**, **Entity Framework Core**, **SQL Server** and **Bootstrap 5**.
 
-![Open Graph preview](public/og.jpg)
-
----
-
-## 1. What is in the box
-
-| Area | Details |
-| :--- | :--- |
-| **Home** | 3-slide hero carousel with a live WebGL hardware scene, category grid, featured products, trust bar, new arrivals rail, services strip, budget picks, CTA |
-| **Catalog** | `/category/[slug]` with brand filters, max-price slider, in-stock toggle, sorting (featured, price, rating, newest) |
-| **Product** | `/product/[slug]` — photo gallery + 360° 3D viewer, spec table, reviews with rating breakdown, related products, Product JSON-LD |
-| **Cart** | Zustand + `localStorage`, slide-out drawer, free-delivery progress bar, WhatsApp order message |
-| **Checkout** | Pakistani address form, COD / bank transfer / JazzCash-Easypaisa, order reference, "Order on WhatsApp", reserved slot for a card gateway |
-| **More pages** | Wishlist, search results, About, Contact (map + WhatsApp form), Login / Sign Up UI (auth intentionally not wired), 404, loading skeletons |
-| **SEO** | Per-page metadata + Open Graph, `sitemap.xml`, `robots.txt`, Store + Product + Breadcrumb JSON-LD, canonical URLs from `NEXT_PUBLIC_SITE_URL` |
-| **A11y** | Keyboard navigation, visible focus rings, skip link, ARIA labels/live regions, `prefers-reduced-motion` respected everywhere |
-
-### Brand configuration — one file
-
-The shop name, short name and tagline live **only** in [`src/config/site.ts`](src/config/site.ts):
-
-```ts
-export const SHOP_NAME = "Jauhar Computer and Laptops";
-export const SHORT_NAME = "JAUHAR";
-export const TAGLINE = "Shop Smart. Work Better.";
-```
-
-Logo, page titles, metadata, Open Graph, footer, WhatsApp order messages and JSON-LD all
-import those constants — nothing is hard-coded elsewhere. Contact details, delivery fee,
-free-delivery threshold and payment instructions live in the same file.
-
-### Colour grading — one file
-
-All colours are CSS variables in [`src/app/globals.css`](src/app/globals.css) under `:root`
-(sampled from the reference design: page `#010919`, panels `#091A32`, electric blue `#0056F1`,
-cyan `#19C3FF`, purple `#6D3CF0`, green `#14B87A`, orange `#E8772E`, gold `#FFC107`).
-Tailwind maps them to utilities in [`tailwind.config.ts`](tailwind.config.ts) — re-grade the whole
-site by editing the variables.
+It covers every session of the *Web Applications Using ASP.NET Core* course outline:
+models, views, controllers, Razor, routing, middleware, dependency injection, EF Core,
+scaffolded CRUD, multiple controllers, layouts and client/server validation.
 
 ---
 
-## 2. Tech stack
+## 1. Quick start (Visual Studio)
 
-- **Next.js 15** (App Router, RSC, route-level metadata) + **TypeScript**
-- **Tailwind CSS 3.4** with a CSS-variable palette
-- **Three.js** via `@react-three/fiber`, `@react-three/drei`, `@react-three/postprocessing` (bloom, vignette)
-- **Framer Motion** for UI/carousel/grid animation, **GSAP ScrollTrigger** for scroll parallax
-- **Zustand** (persisted) for cart & wishlist
-- Poppins (400–800, incl. italics) self-hosted through `next/font/local`
+1. Install **Visual Studio 2022** (17.8 or newer) with the **ASP.NET and web development**
+   workload, and the **.NET 8 SDK**.
+2. Install **SQL Server Express LocalDB** (installed with Visual Studio) or any SQL Server
+   instance.
+3. Open `StudentManagementSystem.sln`.
+4. Press **F5**. NuGet packages restore automatically and the browser opens on the portal.
 
----
+The database `UniversityDB` is created **automatically on first run** (Code First:
+`EnsureCreated()` + `DbSeeder`), so there is no SQL script to run before the demo.
 
-## 3. Getting started
+> Demo administrator: **admin@uol.edu.pk** / **Admin@123**
 
-```bash
-npm install
-npm run dev      # http://localhost:3000
-npm run build    # production build (must pass before deploying)
-npm start        # serve the production build
-```
+### Using another SQL Server instance
 
-Node 18.18+ (Node 20/22 recommended).
+Edit `StudentManagementSystem/appsettings.json`:
 
-### Environment variables
-
-Copy `.env.example` → `.env.local`:
-
-| Variable | Required | Purpose |
-| :--- | :--- | :--- |
-| `NEXT_PUBLIC_SITE_URL` | recommended | Canonical origin for metadata, Open Graph, `sitemap.xml` and `robots.txt`. In production set it to your real domain (e.g. `https://jauharcomputers.pk`). Falls back to the Vercel URL, then `http://localhost:3000`. |
-
-No secrets are needed and none are committed.
-
----
-
-## 4. Editing products
-
-Everything lives in [`src/data/products.ts`](src/data/products.ts):
-
-```ts
-{
-  id: "p-hp-pavilion-15",
-  slug: "hp-pavilion-15-laptop",      // used in the URL
-  name: "HP Pavilion 15 Laptop",
-  brand: "HP",
-  category: "laptops",                // laptops | desktop-pcs | display-monitors | accessories
-  price: 199999,
-  oldPrice: 229999,                    // optional strikethrough price
-  rating: 4.8,
-  reviewCount: 120,
-  badge: { label: "Best Seller", tone: "blue" }, // blue | purple | green | orange
-  image: "/images/products/pavilion-15.jpg",
-  shortDescription: "...",
-  description: "...",
-  highlights: ["..."],
-  specs: [{ label: "Processor", value: "Intel Core i7-1355U" }],
-  stock: 14,
-  model: "laptop",                     // 3D model: laptop | tower | monitor | keyboard | mouse | headset
-  createdAt: "2026-10-02",
-  reviews: [...],
+```json
+"ConnectionStrings": {
+  "DefaultConnection": "Server=.;Database=UniversityDB;Trusted_Connection=True;TrustServerCertificate=True;"
 }
 ```
 
-UI components never import the array directly — they call `getAllProducts()`,
-`getProductBySlug()`, `getProductsByCategory()`, `getRelatedProducts()`, `getFeaturedProducts()`.
-To move to Postgres/Prisma/Sanity later, re-implement **only those helpers** (they already return
-plain typed objects, so pages can stay unchanged or become async with `await`).
+For a named instance use `Server=.\SQLEXPRESS;`. For SQL authentication add
+`User Id=sa;Password=YourPassword;`.
 
-Product photos go in `public/images/products/`. Use ~1024×1024 or 4:3 JPEGs on a dark background.
+### No SQL Server available? (quick fallback)
 
----
+The project ships with the SQLite provider so it can also run on a machine without SQL
+Server — for example a Linux lab:
 
-## 5. 3D and performance notes
-
-- All models are **procedurally generated** from primitives in
-  [`src/components/three/models.tsx`](src/components/three/models.tsx) — laptop, RGB tower with
-  spinning fans, curved monitor with a painted mountain-lake wallpaper, RGB keyboard, mouse and
-  headset. **No GLB downloads, no brand logos, no texture files**, so there is nothing to credit
-  and nothing over 1 MB. Swapping in author-made Draco GLBs later only touches that one file.
-- The hero canvas is **dynamic-imported** (no SSR), pixel ratio capped at 1.6, and switches to
-  `frameloop="never"` when it scrolls out of view or the tab is hidden.
-- Category cards show an optimized generated still; a live model is mounted only on hover, on
-  capable desktops — so at most one extra WebGL context exists at a time.
-- Phones, low-core/low-memory devices, `saveData` connections and `prefers-reduced-motion`
-  users get the static composition (`public/images/hero-fallback.jpg`) instead of WebGL.
-
----
-
-## 6. Asset credits
-
-| Asset | Source / licence |
-| :--- | :--- |
-| Product photography (12 images) | AI-generated for this project, unbranded, no third-party marks. Yours to use. |
-| Hero fallback composition + Open Graph image | Composed in-repo from the above product imagery. |
-| 3D models | Written from scratch with three.js primitives (this repo). |
-| Poppins font | © The Poppins Project Authors — **SIL Open Font License 1.1** (self-hosted in `public/fonts`). |
-| Icons | [Lucide](https://lucide.dev) — **ISC licence**. |
-
-> Product names shown in the demo catalogue (HP, Lenovo, ASUS, Logitech) are used for
-> descriptive resale listings only; no brand logos are reproduced in any 3D model or image.
-
----
-
-## 7. Deploying
-
-### Vercel (production on `main`)
-
-1. Push this repo to GitHub (already done for the `main` branch).
-2. In Vercel: **Add New → Project → import the repo**.
-3. Framework preset **Next.js** — no build overrides needed (`npm run build`).
-4. Add the environment variable `NEXT_PUBLIC_SITE_URL` = `https://<your-project>.vercel.app`
-   (or your custom domain) to **Production** and **Preview**.
-5. Deploy. Every push to `main` becomes the production deployment, PRs get preview URLs.
-
-### Connecting a custom domain later
-
-1. Vercel → your project → **Settings → Domains → Add**.
-2. Enter the domain (e.g. `jauharcomputers.pk`) and add both the apex and `www`.
-3. At your registrar, point DNS to Vercel: `A 76.76.21.21` for the apex, and
-   `CNAME cname.vercel-dns.com` for `www` (Vercel shows the exact values per domain).
-4. Wait for DNS propagation (minutes to a few hours) — Vercel issues the TLS certificate automatically.
-5. Update `NEXT_PUBLIC_SITE_URL` to the custom domain and redeploy so canonical URLs,
-   Open Graph tags and `sitemap.xml` point at it.
-
----
-
-## 8. Repository layout
-
-```
-src/
-├─ app/                   # routes (home, category, product, search, checkout, …)
-├─ components/
-│  ├─ three/              # procedural models, hero scene, model stage, safe canvas
-│  ├─ shop/               # hero carousel, catalog, product card, product detail, rail
-│  ├─ layout/             # sidebar, top bar, cart drawer, footer, intro, app shell
-│  └─ ui/                 # reveal animations, fly-to-cart layer
-├─ config/site.ts         # brand, contact, payments, delivery (single source of truth)
-├─ data/products.ts       # typed product catalogue + data-access helpers
-├─ lib/utils.ts           # price formatting, WhatsApp order builder, JSON-LD
-└─ store/                 # zustand cart, wishlist, ui
-public/
-├─ fonts/                 # self-hosted Poppins (latin)
-└─ images/                # product photography, hero fallback, og.jpg
+```json
+"DatabaseProvider": "Sqlite",
 ```
 
-The original `UOLCity/` .NET WinForms coursework in this repository is untouched.
+Leave the connection strings unchanged; `SqliteConnection` is used automatically.
 
 ---
 
-## 9. Lighthouse / quality notes
+## 2. What is included
 
-- Images are lazy-loaded below the fold, fonts are self-hosted with `font-display: swap`,
-  and the first-load JS is ~103 kB shared (the 3D bundle only downloads with the hero canvas).
-- Add a real card gateway by mounting its component in the dashed slot on `/checkout`
-  (search for "Card payments coming soon") and adding the key in Vercel settings.
-- Login/Sign Up is intentionally a UI shell — wire NextAuth/Clerk when you are ready.
+| Area | Details |
+| --- | --- |
+| **Home** | Live statistics from the database, module cards, recently admitted students, department mix |
+| **Students** | Full CRUD, search by name/registration/email, department + semester filters, 5 sort orders, paging, unique registration/email checks |
+| **Student profile** | Personal and academic details, GPA progress bar, letter grade, enrolled course list |
+| **Courses** | Catalogue cards, search and department filter, create/edit with teacher assignment, details page with class list, enrol/unenrol students |
+| **Faculty** | Directory, profiles with assigned courses and student counts, create/edit/delete, contact page |
+| **Dashboard** | Administrator-only analytics: totals, average GPA, department performance, most subscribed courses |
+| **Auth** | Cookie authentication, protected dashboard, anti-forgery on every POST |
+| **Validation** | Data annotations + jQuery unobtrusive client validation + server-side checks |
+| **UX** | Custom design system on Bootstrap 5, sticky navigation, empty states, toasts, 404/403/500 pages, accessible focus rings, reduced-motion support |
+
+Everything is local: no CDN, no internet needed in the lab (Bootstrap, Bootstrap Icons,
+jQuery and Inter are bundled in `wwwroot/lib`).
+
+---
+
+## 3. Project structure
+
+```
+StudentManagementSystem/
+├── Controllers/
+│   ├── HomeController.cs          Home, About, Privacy, NotFound, AccessDenied, Error
+│   ├── StudentsController.cs      CRUD + search/filter/sort/paging
+│   ├── CoursesController.cs       CRUD + enrol / unenrol
+│   ├── TeachersController.cs      CRUD + contact
+│   ├── DashboardController.cs     [Authorize] analytics
+│   └── AccountController.cs       Cookie sign-in / sign-out
+├── Models/
+│   ├── Student.cs                 data annotations + Grade helper
+│   ├── Teacher.cs
+│   ├── Course.cs
+│   ├── Enrollment.cs              join entity (student ↔ course)
+│   ├── ViewModels.cs              list/dashboard/login view models
+│   └── ErrorViewModel.cs
+├── Data/
+│   ├── ApplicationDbContext.cs    DbSets + Fluent API configuration
+│   └── DbSeeder.cs                sample students, courses, faculty, enrolments
+├── Services/
+│   └── StudentService.cs          IStudentService (DI example + LINQ aggregations)
+├── Views/
+│   ├── Home/  Students/  Courses/  Teachers/  Dashboard/  Account/
+│   └── Shared/_Layout.cshtml, Error.cshtml, AccessDenied.cshtml, partials
+├── wwwroot/
+│   ├── css/site.css               the whole design system
+│   ├── js/site.js
+│   └── lib/                       Bootstrap, Bootstrap Icons, jQuery, validation, fonts
+├── docs/STUDY-GUIDE.md            viva prep, session-by-session code map
+├── appsettings.json               connection strings
+├── Program.cs                     services + middleware + DB bootstrap
+└── StudentManagementSystem.csproj
+```
+
+---
+
+## 4. Database design
+
+```
+Teacher 1 ──── * Course 1 ──── * Enrollment * ──── 1 Student
+```
+
+| Table | Key columns |
+| --- | --- |
+| `Students` | Id, Name, RegistrationNo (unique), Email (unique), Phone, Department, Semester, AdmissionDate, GPA (3,2), IsActive |
+| `Teachers` | Id, FullName, Designation, Email, Department, OfficeRoom |
+| `Courses` | Id, Code (unique), Title, CreditHours, Semester, Department, TeacherId (null = unassigned) |
+| `Enrollments` | Id, StudentId, CourseId, Grade, EnrolledOn — unique (StudentId, CourseId) |
+
+Relationships: a teacher teaches many courses; a course has many enrolments; deleting a
+student or course cascades its enrolments; deleting a teacher sets `TeacherId` to null.
+
+### Code First vs Database First
+
+* **Code First (used here)** — entity classes define the schema. On first run
+  `EnsureCreated()` builds the database and `DbSeeder` inserts sample rows.
+  To switch to migrations: `Add-Migration InitialCreate` → `Update-Database`, then replace
+  `EnsureCreatedAsync()` with `MigrateAsync()` in `Program.cs`.
+* **Database First** — `Scaffold-DbContext` reverse engineers an existing database into
+  entity classes. Exact command in `docs/STUDY-GUIDE.md` §6.
+
+---
+
+## 5. Validation rules
+
+| Field | Rule |
+| --- | --- |
+| Name | required, 3–100 characters |
+| RegistrationNo | required, format `BSCS-001`, must be unique |
+| Email | required, valid email, must be unique |
+| Phone | optional, phone format |
+| Department | required (select list) |
+| Semester | 1–8 |
+| GPA | 0.00 – 4.00 |
+| Course Code | required, format `CS-101`, must be unique |
+| Credit Hours | 1–6 |
+
+Client side is handled by `jquery.validate.unobtrusive`; the server re-checks everything
+through `ModelState` plus uniqueness queries.
+
+---
+
+## 6. Session-by-session mapping
+
+| Session | Demonstrated by |
+| --- | --- |
+| 1 · Web apps, HTTP, MVC | Route `/Students/Details/3` → controller → model → view |
+| 2 · Middleware, routing, DI | `Program.cs`, `IStudentService` injection |
+| 3 · Razor, models, binding | All views, tag helpers, `_FormFields` partial, model binding on POST |
+| 4 · SQL Server, EF Core, scaffolding | `ApplicationDbContext`, `DbSeeder`, scaffold-style CRUD views |
+| 5 · Multiple controllers, layout | Students / Courses / Teachers + `_Layout.cshtml` |
+| 6 · Validation, CRUD, LINQ | `Student` annotations, `StudentsController.Index` LINQ pipeline |
+
+Full walkthrough with viva questions: **[docs/STUDY-GUIDE.md](StudentManagementSystem/docs/STUDY-GUIDE.md)**
+
+---
+
+## 7. Troubleshooting
+
+| Symptom | Fix |
+| --- | --- |
+| *Cannot open database* on start | LocalDB not installed → switch `DatabaseProvider` to `Sqlite`, or point the connection string at your instance |
+| Login page loops | Cookies blocked in the browser; use a normal window |
+| Stale schema after model changes | Delete `UniversityDB` in SSMS (or the `UniversityDB.db` file) and run again, or use migrations |
+| Port already in use | Change `applicationUrl` in `Properties/launchSettings.json` |
+
+---
+
+## 8. Notes
+
+* The contact form on `/Teachers/Contact` is a UI demonstration only — it is not wired to
+  an email service.
+* Built and verified for **.NET 8 (LTS)**. To target a newer .NET, change
+  `<TargetFramework>` and update the EF Core package versions to the matching major version.
+* The older WinForms sample (`UOLCity/`) is kept untouched; the new web project lives in
+  `StudentManagementSystem/`.
