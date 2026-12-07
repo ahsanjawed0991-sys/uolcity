@@ -36,7 +36,7 @@
                     <option value="">All departments</option>
                     @foreach (var dept in Model.Departments)
                     {
-                        <option value="@dept" selected="@(dept == Model.Department)">@dept</option>
+                        <option value="@dept" selected="@(dept == Model.Department ? "selected" : null)">@dept</option>
                     }
                 </select>
             </div>
@@ -46,18 +46,18 @@
                     <option value="">All semesters</option>
                     @for (var i = 1; i <= 8; i++)
                     {
-                        <option value="@i" selected="@(Model.Semester == i)">Semester @i</option>
+                        <option value="@i" selected="@(Model.Semester == i ? "selected" : null)">Semester @i</option>
                     }
                 </select>
             </div>
             <div class="col-6 col-lg-2">
                 <label class="form-label" for="sort">Sort by</label>
                 <select id="sort" name="sort" class="form-select">
-                    <option value="name" selected="@(Model.Sort == "name")">Name (A–Z)</option>
-                    <option value="reg" selected="@(Model.Sort == "reg")">Registration no</option>
-                    <option value="gpa" selected="@(Model.Sort == "gpa")">Highest GPA</option>
-                    <option value="semester" selected="@(Model.Sort == "semester")">Semester</option>
-                    <option value="newest" selected="@(Model.Sort == "newest")">Newest admission</option>
+                    <option value="name" selected="@(Model.Sort == "name" ? "selected" : null)">Name (A–Z)</option>
+                    <option value="reg" selected="@(Model.Sort == "reg" ? "selected" : null)">Registration no</option>
+                    <option value="gpa" selected="@(Model.Sort == "gpa" ? "selected" : null)">Highest GPA</option>
+                    <option value="semester" selected="@(Model.Sort == "semester" ? "selected" : null)">Semester</option>
+                    <option value="newest" selected="@(Model.Sort == "newest" ? "selected" : null)">Newest admission</option>
                 </select>
             </div>
             <div class="col-6 col-lg-2 d-flex gap-2">

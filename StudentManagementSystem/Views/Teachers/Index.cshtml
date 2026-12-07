@@ -35,7 +35,7 @@
                     <option value="">All departments</option>
                     @foreach (var dept in departments)
                     {
-                        <option value="@dept" selected="@(dept == (ViewBag.Department as string))">@dept</option>
+                        <option value="@dept" selected="@(dept == (ViewBag.Department as string) ? "selected" : null)">@dept</option>
                     }
                 </select>
             </div>
