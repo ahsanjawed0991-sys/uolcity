@@ -47,6 +47,19 @@ Server — for example a Linux lab:
 
 Leave the connection strings unchanged; `SqliteConnection` is used automatically.
 
+### Preview the design without Visual Studio
+
+The `tools/preview` folder contains a small dependency-free renderer that turns the real
+`.cshtml` views into static HTML using the project's own CSS, JS and sample data:
+
+```bash
+node tools/preview/preview.js     # writes preview/index.html + preview/html/*.html
+node tools/preview/server.js      # optional static server on http://localhost:3000
+```
+
+This is a design preview only (forms do not post). The real application runs from
+`StudentManagementSystem.sln` in Visual Studio.
+
 ---
 
 ## 2. What is included
